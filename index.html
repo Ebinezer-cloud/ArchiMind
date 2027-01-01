@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArchiMind - AI Building Designer</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>Archi<span>Mind</span></h1>
+  <form id="promptForm">
+    <input id="prompt" placeholder='Describe your home: "3 bhk, 2 bath, study, 14x11"' aria-label="Describe your home">
+    <button class="primary">Design it</button>
+  </form>
+  <div class="tools">
+    <button id="undo">Undo</button>
+    <button id="png">Export PNG</button>
+    <button id="save">Save</button>
+    <button id="load">Open</button>
+    <input id="file" type="file" accept=".json" hidden>
+  </div>
+</header>
+<main>
+  <aside>
+    <section>
+      <h2>Floor-plan generator</h2>
+      <div class="row">
+        <label>Width (m)<input id="gW" type="number" min="6" max="30" step="0.5" value="12"></label>
+        <label>Depth (m)<input id="gD" type="number" min="6" max="30" step="0.5" value="10"></label>
+      </div>
+      <div class="row">
+        <label>Bedrooms<select id="gBed"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+        <label>Bathrooms<select id="gBath"><option selected>1</option><option>2</option><option>3</option></select></label>
+      </div>
+      <label class="check"><input id="gDining" type="checkbox" checked> Dining room</label>
+      <label class="check"><input id="gStudy" type="checkbox"> Study / office</label>
+      <div class="row"><button id="gGo" class="primary">Generate</button><button id="gNext">Next concept</button></div>
+    </section>
+    <section>
+      <h2>Selected</h2>
+      <div id="inspector"></div>
+      <div class="row add"><select id="addType" aria-label="Room type"></select><button id="addRoom">Add room</button></div>
+    </section>
+    <section>
+      <h2>Furniture</h2>
+      <div id="catalog"></div>
+      <div class="row"><button id="furnAll">Furnish all</button><button id="clearFurn">Clear all</button></div>
+    </section>
+  </aside>
+  <div id="stage">
+    <div id="bar">
+      <button id="b2d" class="on">2D plan</button><button id="b3d">3D view</button>
+      <span id="only3d" hidden>
+        <label class="check"><input id="cutaway" type="checkbox" checked> Cutaway walls</label>
+        <label class="check">Walls <input id="wallColor" type="color" value="#f2efe9"></label>
+        <button id="resetCam">Reset camera</button>
+      </span>
+    </div>
+    <canvas id="view2d"></canvas>
+    <div id="view3d" hidden></div>
+  </div>
+  <aside>
+    <section>
+      <h2>Space analysis</h2>
+      <div id="stats"></div>
+      <table id="areas"></table>
+    </section>
+    <section>
+      <h2>Design checks</h2>
+      <ul id="issues"></ul>
+      <p class="hint">Rule-of-thumb checks for concept design. Have an architect or engineer review a plan before building.</p>
+    </section>
+  </aside>
+</main>
+<div id="toast" role="status"></div>
+<script src="js/vendor/three.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/view2d.js"></script>
+<script src="js/view3d.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
